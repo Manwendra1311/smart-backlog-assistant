@@ -1,0 +1,9 @@
+[
+  {"id": "FER-101", "title": "Export order list as CSV", "description": "Add a button on the order list that downloads all orders as a CSV file. Filters are ignored in this version.", "status": "To do", "priority": "low"},
+  {"id": "FER-104", "title": "Dark mode", "description": "Offer a dark colour theme.", "status": "To do", "priority": "medium"},
+  {"id": "FER-108", "title": "Speed up order search", "description": "Order search is slow for accounts with many orders. Investigate and improve.", "status": "To do", "priority": "medium"},
+  {"id": "FER-112", "title": "Improve order search speed", "description": "Search takes too long.", "status": "To do", "priority": "low"},
+  {"id": "FER-115", "title": "Refund button for support agents", "description": "Support agents can refund an order from the order page.", "status": "Done", "priority": "high"},
+  {"id": "FER-119", "title": "Improve onboarding", "description": "Make it better.", "status": "To do", "priority": "medium"},
+  {"id": "FER-123", "title": "Email customers when an order ships", "description": "Send a message with the tracking link when an order is marked as shipped.", "status": "In progress", "priority": "medium"}
+]

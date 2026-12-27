@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Backlog Assistant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Smart Backlog Assistant</h1>
+  <p id="engine-status"></p>
+</header>
+
+<main>
+  <form id="form">
+    <fieldset>
+      <legend>Document</legend>
+      <div class="samples" id="samples"><span>Try a sample:</span></div>
+      <textarea id="text" aria-label="Document text" placeholder="Paste meeting notes or requirements"></textarea>
+      <label class="file"><span>or upload a PDF, TXT or MD file</span>
+        <input type="file" id="document" accept=".pdf,.txt,.md,.markdown"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Existing backlog <small>optional</small></legend>
+      <label class="file"><span>JSON file with an id and title for each item</span>
+        <input type="file" id="backlog" accept=".json"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Engine</legend>
+      <label class="radio"><input type="radio" name="engine" value="gemini"> <span>Google Gemini</span></label>
+      <label class="radio"><input type="radio" name="engine" value="claude"> <span>Anthropic Claude</span></label>
+      <label class="radio"><input type="radio" name="engine" value="offline"> <span>Offline demo: keyword rules, no AI</span></label>
+      <p id="key-hint" hidden>To use AI, add GEMINI_API_KEY (free tier) or ANTHROPIC_API_KEY to the .env file, then reload this page.</p>
+    </fieldset>
+
+    <button id="submit" type="submit">Create stories</button>
+  </form>
+
+  <section id="output" aria-live="polite">
+    <div id="empty">
+      <h2>From notes to a backlog</h2>
+      <p>Add a document and you'll get its key requirements, prioritized user stories with acceptance criteria, and any overlap with work you already have.</p>
+      <p>Each story links to a requirement, and each requirement links to the words it came from.</p>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <ol id="steps" hidden></ol>
+    <div id="result" hidden></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

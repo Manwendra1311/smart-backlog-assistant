@@ -1,0 +1,35 @@
+Fernway Ordering - sprint planning, Tuesday
+Present: Priya (product), Marcus (backend), Lena (support lead), Tom (frontend)
+
+Priya: Quick one today, my train leaves at four. Lena, you first.
+
+Lena: Support is drowning in duplicate order tickets. When the payment page
+times out and customers press Pay again, they get charged twice. We had 14 of
+these last week. That has to be fixed before the holiday sale on 20 November.
+
+Marcus: Agreed, it's a missing idempotency check on our side.
+
+Priya: Second thing. Warehouse managers need to export the order list to CSV.
+They currently copy it by hand every morning. They filter by date and status,
+so the export should respect whatever filters are on.
+
+Tom: Excel format or CSV?
+
+Priya: Let's do Excel. Actually no, CSV is fine, their stock system only
+imports CSV.
+
+Lena: Also the order search is painfully slow. Yesterday it took me 12 seconds
+to find one order.
+
+Marcus: We should get that under 2 seconds. It's a missing index, probably.
+
+Tom: Can I finally do dark mode?
+
+Priya: Not now. Maybe next quarter.
+
+Marcus: One more. Anyone in support can currently issue a refund of any size.
+Finance wants refunds above 500 euros to need a manager's approval.
+
+Lena: What happens if the manager is on holiday?
+
+Priya: Good question, I'll ask Finance. OK, I have to run for that train.

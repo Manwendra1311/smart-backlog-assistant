@@ -1,0 +1,20 @@
+# Lets Render set up the service from this file. See "Host it online" in README.md.
+services:
+  - type: web
+    name: smart-backlog-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      # "sync: false" makes Render ask for the value, so no secret is stored in Git.
+      - key: APP_PASSWORD
+        sync: false
+      # Only one of these two keys is needed. Leave the other blank.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
