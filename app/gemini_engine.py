@@ -61,7 +61,7 @@ class GeminiEngine(AIEngine):
             "generationConfig": {
                 "maxOutputTokens": MAX_TOKENS,
                 "responseFormat": {
-                    "text": {"mimeType": "application/json", "schema": gemini_schema(output)}
+                    "text": {"mimeType": "APPLICATION_JSON", "schema": gemini_schema(output)}
                 },
             },
         })
